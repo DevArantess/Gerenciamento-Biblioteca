@@ -1,7 +1,5 @@
 package GerenciamentoBiblioteca.classes;
 
-import java.util.Scanner;
-
 public class Utils {
     public void menu(){
         System.out.println("\n========== BIBLIOTECA ==========");

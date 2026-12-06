@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import GerenciamentoBiblioteca.classes.Aluno;
 import GerenciamentoBiblioteca.classes.Biblioteca;
+import GerenciamentoBiblioteca.classes.Emprestimo;
 import GerenciamentoBiblioteca.classes.Livro;
 import GerenciamentoBiblioteca.classes.Utils;
 
@@ -16,9 +17,11 @@ public class App {
 
         while (true) {
             util.menu();
+
             System.out.print("Escolha uma opção: ");
             int escolha = input.nextInt();
             input.nextLine();
+
             switch (escolha) {
                 case 1:
 
@@ -122,6 +125,39 @@ public class App {
 
                     biblioteca.realizarEmprestimo(codigoLivro, codigoAluno);
                     break;
+
+                case 7:
+                    System.out.println("\nQual livro deseja devolver?");
+                    ArrayList<Livro> livrosidisp = biblioteca.listarLivrosIdisponiveis();
+                    for (Livro l : livrosidisp) {
+                        l.exibirDados();
+                    }
+                    System.out.print("Digite o codigo: ");
+                    int codigo = input.nextInt();
+                    biblioteca.realizarDevolucao(codigo);
+                    break;
+
+                case 8:
+                    System.out.println("========== LIVROS EMPRESTADOS ==========");
+                    ArrayList<Emprestimo> livrosEmprestados = biblioteca.listarEmprestimos();
+                    if (livrosEmprestados.size() > 0) {
+                        for (Emprestimo emprestimo : livrosEmprestados) {
+                            emprestimo.getLivro().exibirDados();
+                        }   
+                    }else{
+                        System.out.println("Nenhum livro emprestado!");
+                    }
+
+                    break;
+                
+                default:
+                    System.out.println("Opção invalida");
+            }
+            
+            if (escolha == 0) {
+                System.out.println("Até mais!");
+                input.close();
+                break;
             }
         }
         

@@ -1,6 +1,5 @@
 package GerenciamentoBiblioteca.classes;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Biblioteca {
@@ -45,6 +44,7 @@ public class Biblioteca {
         }
     }
 
+
     public ArrayList<Livro> listarLivrosDisponiveis(){
         ArrayList<Livro> dispLivros = new ArrayList<>();
         for (Livro livro : livros) {
@@ -54,6 +54,18 @@ public class Biblioteca {
         }
         return dispLivros;
     }
+
+
+    public ArrayList<Livro> listarLivrosIdisponiveis(){
+        ArrayList<Livro> idispLivros = new ArrayList<>();
+        for (Livro livro : livros) {
+            if (livro.isDisponivel() == false) {
+                idispLivros.add(livro);
+            }  
+        }
+        return idispLivros;
+    }
+
 
     public void listarAlunos(){
         for (Aluno aluno : getAlunos()) {
@@ -77,6 +89,30 @@ public class Biblioteca {
                 }
             }
         }
+    }
+
+
+    public void realizarDevolucao(int codigoLivro){
+        for (Livro livro : livros) {
+            if (livro.getCodigo() == codigoLivro) {
+                if (livro.isDisponivel() == false) {
+                    emprestimos.remove(livro.getCodigo() - 1); 
+                    livro.setDisponivel(true);  
+                    System.out.println("Livro devolvido"); 
+                }else{
+                    System.out.println("Livro não alugado!");
+                }
+            }
+        }
+    }
+
+
+    public ArrayList<Emprestimo> listarEmprestimos(){
+        ArrayList<Emprestimo> livrosEmprestados = new ArrayList<>();
+        for (Emprestimo emprestimo : emprestimos) {
+            livrosEmprestados.add(emprestimo);
+        }
+        return livrosEmprestados;
     }
 
 
