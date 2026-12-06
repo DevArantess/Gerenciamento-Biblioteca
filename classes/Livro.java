@@ -33,7 +33,9 @@ public class Livro {
     }
 
     public void exibirDados(){
-        System.out.format("Titulo: %s \nAutor: %s \nAno de publicação: %d \nDisponivel: %b\n", this.titulo, this.autor, this.anoPublicacao, this.disponivel);
+        System.out.println();
+        System.out.format("Codigo: % d \nTitulo: %s \nAutor: %s \nAno de publicação: %d \nDisponivel: %b\n", this.codigo, this.titulo, this.autor, this.anoPublicacao, this.disponivel);
+        System.out.println("------------------------");
     }
 
     public int getCodigo() {

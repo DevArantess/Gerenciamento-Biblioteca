@@ -1,5 +1,7 @@
 package GerenciamentoBiblioteca.classes;
 
+import java.util.Scanner;
+
 public class Utils {
     public void menu(){
         System.out.println("\n========== BIBLIOTECA ==========");
@@ -13,4 +15,5 @@ public class Utils {
         System.out.println("8 - Listar Empréstimos");
         System.out.println("0 - Sair");
     }
+
 }
