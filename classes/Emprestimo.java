@@ -6,7 +6,6 @@ public class Emprestimo {
     private Livro livro;
     private LocalDate dataEmprestimo;
     private LocalDate dataDevolucao;
-
     public Emprestimo(int codigo, Aluno aluno, Livro livro){
         this.codigo = codigo;
         this.aluno = aluno;
@@ -15,11 +14,17 @@ public class Emprestimo {
         this.dataDevolucao = dataEmprestimo.plusMonths(1);
     }
 
-    public void finalizar(Livro livro){
-        System.out.println("Emprestimo finalizado!");
-        livro.setDisponivel(true);
-        this.dataEmprestimo = null;
-        this.dataDevolucao = null;
+    public void exibirDados(){
+        System.out.println("Codigo do emprestimo: " + this.codigo);
+        System.out.format("Codigo livro: %d \nTitulo: %s \nAutor: %s \nAluno locador: %s \nMatricula: %s \nData de emprestimo: %s \nData de devolução: %s\n", 
+            livro.getCodigo(), 
+            livro.getTitulo(), 
+            livro.getAutor(), 
+            aluno.getNome(), 
+            aluno.getMatricula(),
+            this.dataEmprestimo,
+            this.dataDevolucao
+        );
     }
 
     public int getCodigo() {

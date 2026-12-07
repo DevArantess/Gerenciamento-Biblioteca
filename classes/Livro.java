@@ -7,35 +7,39 @@ public class Livro {
     private int anoPublicacao;
     private boolean disponivel;
 
-    public Livro(int codigo, String titulo, String autor, int anoPublicacao, boolean disponivel){
+    public Livro(int codigo, String titulo, String autor, int anoPublicacao){
         this.codigo = codigo;
         this.titulo = titulo;
         this.autor = autor;
         this.anoPublicacao = anoPublicacao;
-        this.disponivel = disponivel;
+        this.disponivel = true;
     }
 
-    public boolean emprestar(){
+
+    public void emprestar(){
         if (this.disponivel) {
-            return true;
-        }else{
-            return false;
+            this.disponivel = false;
         }
     }
 
     public void devolver(){
-        if (this.disponivel) {
-            System.out.format("Livro %s devolvido!");
+        if (!this.disponivel) {
+            System.out.format("Livro %s devolvido!\n", this.titulo);
             this.disponivel = true;
         }else {
-            System.out.format("Livro %s Não estava emprestado!");
+            System.out.format("Livro %s Não estava emprestado!\n", this.titulo);
         }
     }
 
     public void exibirDados(){
         System.out.println();
-        System.out.format("Codigo: % d \nTitulo: %s \nAutor: %s \nAno de publicação: %d \nDisponivel: %b\n", this.codigo, this.titulo, this.autor, this.anoPublicacao, this.disponivel);
-        System.out.println("------------------------");
+        System.out.format("Codigo: %d \nTitulo: %s \nAutor: %s \nAno de publicação: %d \nDisponivel: %b\n", 
+            this.codigo, 
+            this.titulo, 
+            this.autor, 
+            this.anoPublicacao, 
+            this.disponivel
+        );
     }
 
     public int getCodigo() {

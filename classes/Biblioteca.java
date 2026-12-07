@@ -7,6 +7,10 @@ public class Biblioteca {
     private ArrayList<Livro> livros;
     private ArrayList<Aluno> alunos;
     private ArrayList<Emprestimo> emprestimos;
+    private int proximoCodigoLivro = 1;
+    private int proximoCodigoAluno = 1;
+    private int proximoCodigoEmprestimo = 1;
+    
 
     // Metodo construtor
     public Biblioteca(){
@@ -15,28 +19,35 @@ public class Biblioteca {
         emprestimos = new ArrayList<>();
     }
 
+    
     // Metodos especificos
-    public void cadastrarLivro(Livro livro){
+    public int gerarCodigoLivro(){
+        return proximoCodigoLivro++;
+    }
+    public int gerarCodigoAluno(){
+        return proximoCodigoAluno++;
+    }
+    public int gerarCodigoEmprestimo(){
+        return proximoCodigoEmprestimo++;
+    }
+
+    public void cadastrarLivro(String titulo, String autor, int anoPublicacao){
+        Livro livro = new Livro(gerarCodigoLivro(), titulo, autor, anoPublicacao);
         livros.add(livro);
     }
 
-
-    public void cadastrarAluno(Aluno aluno){
+    public void cadastrarAluno(String nome, int idade, String matricula, String curso){
+        Aluno aluno = new Aluno(gerarCodigoAluno(), nome, idade, matricula, curso);
         alunos.add(aluno);
     }
 
-
-    public ArrayList<Livro> buscarLivro(String titulo){
-        ArrayList<Livro> encontrado = new ArrayList<>();
-
+    public void buscarLivro(String titulo){
         for (Livro livro : livros) {
             if (livro.getTitulo().toLowerCase().contains(titulo)) {
-                encontrado.add(livro);
+                livro.exibirDados();
             }
         }
-        return encontrado;
     }
-
 
     public void listarLivros(){
         for (Livro livro : livros) {
@@ -44,76 +55,83 @@ public class Biblioteca {
         }
     }
 
-
-    public ArrayList<Livro> listarLivrosDisponiveis(){
-        ArrayList<Livro> dispLivros = new ArrayList<>();
-        for (Livro livro : livros) {
-            if (livro.isDisponivel()) {
-                dispLivros.add(livro);
-            }  
-        }
-        return dispLivros;
-    }
-
-
-    public ArrayList<Livro> listarLivrosIdisponiveis(){
-        ArrayList<Livro> idispLivros = new ArrayList<>();
-        for (Livro livro : livros) {
-            if (livro.isDisponivel() == false) {
-                idispLivros.add(livro);
-            }  
-        }
-        return idispLivros;
-    }
-
-
     public void listarAlunos(){
         for (Aluno aluno : getAlunos()) {
             aluno.exibirDados();
         }
     }
 
+    public void listarEmprestimos(){
+        if (emprestimos.size() > 0){
+            for (Emprestimo emprestimo : emprestimos) {
+                emprestimo.exibirDados();
+            }
+        }else{
+            System.out.println("Nenhum livro emprestado!");
+        }
+    }
+
+    public Livro buscarLivroPorCodigo(int codigo){
+        for (Livro livro : livros) {
+            if (livro.getCodigo() == codigo) {
+                return livro;
+            }
+        }
+        return null;
+    }
+
+    public Aluno buscarAlunoPorCodigo(int codigo){
+        for (Aluno aluno : alunos) {
+            if (aluno.getCodigo() == codigo) {
+                return aluno;
+            }
+        }
+        return null;
+    }
+
+    public Emprestimo buscarEmprestimoPorCodigo(int codigo){
+        for (Emprestimo emprestimo : emprestimos) {
+            if (emprestimo.getCodigo() == codigo) {
+                return emprestimo;
+            }
+        }
+        return null;
+    }
 
     public void realizarEmprestimo(int codigoLivro, int codigoAluno){
-        for (Livro livro : livros) {
-            for (Aluno aluno : alunos) {
-                if (livro.getCodigo() == codigoLivro && aluno.getCodigo() == codigoAluno) {
-                    if (livro.isDisponivel()) {
-                        livro.setDisponivel(false);
-                        emprestimos.add(new Emprestimo(this.emprestimos.size(), aluno, livro));
-                        System.out.println("Livro emprestado!");
-                    }else{
-                        System.out.println("Livro ja emprestado");
-                    }
-                    
-                }
-            }
+        Livro livro = buscarLivroPorCodigo(codigoLivro);
+        Aluno aluno = buscarAlunoPorCodigo(codigoAluno);
+
+        if (livro == null || aluno == null) {
+            System.out.println("Livro ou aluno não encontrado!");
+            return;
         }
+
+        if (!livro.isDisponivel()) {
+            System.out.println("Livro indisponivel");
+            return;
+        }
+
+        livro.emprestar();
+
+        emprestimos.add(new Emprestimo(gerarCodigoEmprestimo(), aluno, livro));
+        System.out.println("Livro emprestado com sucesso!");
+    }
+
+    public void realizarDevolucao(int codigoEmprestimo){
+        Emprestimo emprestimo = buscarEmprestimoPorCodigo(codigoEmprestimo);
+
+        if (emprestimo == null) {
+            System.out.println("Emprestimo não encontrado!");
+            return;
+        }
+
+        emprestimo.getLivro().devolver();
+        emprestimos.remove(emprestimo);
+        
     }
 
 
-    public void realizarDevolucao(int codigoLivro){
-        for (Livro livro : livros) {
-            if (livro.getCodigo() == codigoLivro) {
-                if (livro.isDisponivel() == false) {
-                    emprestimos.remove(livro.getCodigo() - 1); 
-                    livro.setDisponivel(true);  
-                    System.out.println("Livro devolvido"); 
-                }else{
-                    System.out.println("Livro não alugado!");
-                }
-            }
-        }
-    }
-
-
-    public ArrayList<Emprestimo> listarEmprestimos(){
-        ArrayList<Emprestimo> livrosEmprestados = new ArrayList<>();
-        for (Emprestimo emprestimo : emprestimos) {
-            livrosEmprestados.add(emprestimo);
-        }
-        return livrosEmprestados;
-    }
 
 
     // Metodos getters e setters
