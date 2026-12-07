@@ -7,9 +7,11 @@ public class Biblioteca {
     private ArrayList<Livro> livros;
     private ArrayList<Aluno> alunos;
     private ArrayList<Emprestimo> emprestimos;
+    private ArrayList<Emprestimo> historicoEmprestimos;
     private int proximoCodigoLivro = 1;
     private int proximoCodigoAluno = 1;
     private int proximoCodigoEmprestimo = 1;
+    private int proximoCodigoHistoricoEmprestimo = 1;
     
 
     // Metodo construtor
@@ -29,6 +31,9 @@ public class Biblioteca {
     }
     public int gerarCodigoEmprestimo(){
         return proximoCodigoEmprestimo++;
+    }
+    public int gerarCodigoHistoricoEmprestimo(){
+        return proximoCodigoHistoricoEmprestimo++;
     }
 
     public void cadastrarLivro(String titulo, String autor, int anoPublicacao){
@@ -123,8 +128,9 @@ public class Biblioteca {
         }
 
         livro.emprestar();
-
-        emprestimos.add(new Emprestimo(gerarCodigoEmprestimo(), aluno, livro));
+        Emprestimo emprestimo = new Emprestimo(gerarCodigoEmprestimo(), aluno, livro);
+        emprestimos.add(emprestimo);
+        historicoEmprestimos.add(emprestimo);
         System.out.println("Livro emprestado com sucesso!");
     }
 
