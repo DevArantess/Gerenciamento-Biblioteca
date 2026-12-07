@@ -5,13 +5,19 @@ public class Emprestimo {
     private Aluno aluno;
     private Livro livro;
     private LocalDate dataEmprestimo;
+    private LocalDate dataDevolucaoPrevista;
     private LocalDate dataDevolucao;
+
     public Emprestimo(int codigo, Aluno aluno, Livro livro){
         this.codigo = codigo;
         this.aluno = aluno;
         this.livro = livro;
         this.dataEmprestimo = LocalDate.now();
-        this.dataDevolucao = dataEmprestimo.plusMonths(1);
+        this.dataDevolucaoPrevista = dataEmprestimo.plusMonths(1);
+    }
+
+    public void finalizar(){
+        this.dataDevolucao = LocalDate.now();
     }
 
     public void exibirDados(){
@@ -23,10 +29,13 @@ public class Emprestimo {
             aluno.getNome(), 
             aluno.getMatricula(),
             this.dataEmprestimo,
-            this.dataDevolucao
+            this.dataDevolucaoPrevista
         );
     }
 
+
+
+    // Getters e setters
     public int getCodigo() {
         return codigo;
     }
@@ -59,6 +68,14 @@ public class Emprestimo {
         this.dataEmprestimo = dataEmprestimo;
     }
 
+    public LocalDate getDataDevolucaoPrevista() {
+        return dataDevolucaoPrevista;
+    }
+
+    public void setDataDevolucaoPrevista(LocalDate dataDevolucaoPrevista) {
+        this.dataDevolucaoPrevista = dataDevolucaoPrevista;
+    }
+
     public LocalDate getDataDevolucao() {
         return dataDevolucao;
     }
@@ -67,6 +84,4 @@ public class Emprestimo {
         this.dataDevolucao = dataDevolucao;
     }
 
-
-    
-}
+}    

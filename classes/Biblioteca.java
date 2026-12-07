@@ -18,6 +18,7 @@ public class Biblioteca {
     public Biblioteca(){
         livros = new ArrayList<Livro>();
         alunos = new ArrayList<Aluno>();
+        historicoEmprestimos = new ArrayList<Emprestimo>();
         emprestimos = new ArrayList<>();
     }
 
@@ -47,12 +48,14 @@ public class Biblioteca {
     }
 
     public void buscarLivro(String titulo){
-        for (Livro livro : livros) {
-            if (livro.getTitulo().toLowerCase().contains(titulo)) {
-                livro.exibirDados();
-            }else{
-                System.out.println("\nNenhum livro encontrado!\n");
+        if (livros.size() > 0) {
+            for (Livro livro : livros) {
+                if (livro.getTitulo().toLowerCase().contains(titulo)) {
+                    livro.exibirDados();
+                }
             }
+        }else {
+            System.out.println("Livro não encontrado!");
         }
     }
 
@@ -130,7 +133,6 @@ public class Biblioteca {
         livro.emprestar();
         Emprestimo emprestimo = new Emprestimo(gerarCodigoEmprestimo(), aluno, livro);
         emprestimos.add(emprestimo);
-        historicoEmprestimos.add(emprestimo);
         System.out.println("Livro emprestado com sucesso!");
     }
 
@@ -143,29 +145,52 @@ public class Biblioteca {
         }
 
         emprestimo.getLivro().devolver();
+        emprestimo.finalizar();
         emprestimos.remove(emprestimo);
+        historicoEmprestimos.add(emprestimo);
         
     }
 
 
 
-
-    // Metodos getters e setters
+    //Metodos getters e setters
     public ArrayList<Livro> getLivros() {
         return livros;
     }
+
 
     public void setLivros(ArrayList<Livro> livros) {
         this.livros = livros;
     }
 
+
     public ArrayList<Aluno> getAlunos() {
         return alunos;
     }
+
 
     public void setAlunos(ArrayList<Aluno> alunos) {
         this.alunos = alunos;
     }
 
+
+    public ArrayList<Emprestimo> getEmprestimos() {
+        return emprestimos;
+    }
+
+
+    public void setEmprestimos(ArrayList<Emprestimo> emprestimos) {
+        this.emprestimos = emprestimos;
+    }
+
+
+    public ArrayList<Emprestimo> getHistoricoEmprestimos() {
+        return historicoEmprestimos;
+    }
+
+
+    public void setHistoricoEmprestimos(ArrayList<Emprestimo> historicoEmprestimos) {
+        this.historicoEmprestimos = historicoEmprestimos;
+    }    
     
 }
