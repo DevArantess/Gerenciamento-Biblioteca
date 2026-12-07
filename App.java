@@ -8,7 +8,7 @@ public class App {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         Biblioteca biblioteca = new Biblioteca();
-        Utils util = new Utils();
+        Utils util = new Utils(input);
 
         while (true) {
             util.menu();
@@ -98,7 +98,11 @@ public class App {
                     System.out.println("========== LIVROS EMPRESTADOS ==========");
                     biblioteca.listarEmprestimos();
                     break;
-                
+
+
+                case 9:
+                    System.out.println("========== HISTORICO LIVROS EMPRESTADOS ==========");
+                    biblioteca.listarHistoricoEmprestimos();
                 case 0:
                     break;
                 

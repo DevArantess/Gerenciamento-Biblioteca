@@ -22,7 +22,7 @@ public class Emprestimo {
 
     public void exibirDados(){
         System.out.println("Codigo do emprestimo: " + this.codigo);
-        System.out.format("Codigo livro: %d \nTitulo: %s \nAutor: %s \nAluno locador: %s \nMatricula: %s \nData de emprestimo: %s \nData de devolução: %s\n", 
+        System.out.format("Codigo livro: %d \nTitulo: %s \nAutor: %s \nAluno locador: %s \nMatricula: %s \nData de emprestimo: %s \nData de devolução prevista: %s\n\n", 
             livro.getCodigo(), 
             livro.getTitulo(), 
             livro.getAutor(), 
@@ -30,6 +30,18 @@ public class Emprestimo {
             aluno.getMatricula(),
             this.dataEmprestimo,
             this.dataDevolucaoPrevista
+        );
+    }
+    public void exibirDadosPosDevolucao(){
+        System.out.println("Codigo do emprestimo: " + this.codigo);
+        System.out.format("Codigo livro: %d \nTitulo: %s \nAutor: %s \nAluno locador: %s \nMatricula: %s \nData de emprestimo: %s \nData de devolução %s\n", 
+            livro.getCodigo(), 
+            livro.getTitulo(), 
+            livro.getAutor(), 
+            aluno.getNome(), 
+            aluno.getMatricula(),
+            this.dataEmprestimo,
+            this.dataDevolucao
         );
     }
 

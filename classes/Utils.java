@@ -4,7 +4,12 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Utils {
-    private Scanner input = new Scanner(System.in);
+    private Scanner input;
+
+    public Utils(Scanner input){
+        this.input = input;
+    }
+    
     public void menu(){
         System.out.println("\n========== BIBLIOTECA ==========");
         System.out.println("1 - Cadastrar Livro");
@@ -15,6 +20,7 @@ public class Utils {
         System.out.println("6 - Realizar Empréstimo");
         System.out.println("7 - Realizar Devolução");
         System.out.println("8 - Listar Empréstimos");
+        System.out.println("9 - Listar historico de emprestimos");
         System.out.println("0 - Sair");
     }
 

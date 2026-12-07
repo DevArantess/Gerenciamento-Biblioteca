@@ -10,9 +10,7 @@ public class Biblioteca {
     private ArrayList<Emprestimo> historicoEmprestimos;
     private int proximoCodigoLivro = 1;
     private int proximoCodigoAluno = 1;
-    private int proximoCodigoEmprestimo = 1;
-    private int proximoCodigoHistoricoEmprestimo = 1;
-    
+    private int proximoCodigoEmprestimo = 1;    
 
     // Metodo construtor
     public Biblioteca(){
@@ -27,14 +25,13 @@ public class Biblioteca {
     public int gerarCodigoLivro(){
         return proximoCodigoLivro++;
     }
+    
     public int gerarCodigoAluno(){
         return proximoCodigoAluno++;
     }
+
     public int gerarCodigoEmprestimo(){
         return proximoCodigoEmprestimo++;
-    }
-    public int gerarCodigoHistoricoEmprestimo(){
-        return proximoCodigoHistoricoEmprestimo++;
     }
 
     public void cadastrarLivro(String titulo, String autor, int anoPublicacao){
@@ -86,6 +83,14 @@ public class Biblioteca {
             }
         }else{
             System.out.println("Nenhum livro emprestado!");
+        }
+    }
+
+    public void listarHistoricoEmprestimos(){
+        if (historicoEmprestimos.size() > 0) {
+            for (Emprestimo emprestimo : historicoEmprestimos) {
+                emprestimo.exibirDadosPosDevolucao();
+            }
         }
     }
 
@@ -146,6 +151,7 @@ public class Biblioteca {
 
         emprestimo.getLivro().devolver();
         emprestimo.finalizar();
+
         emprestimos.remove(emprestimo);
         historicoEmprestimos.add(emprestimo);
         
