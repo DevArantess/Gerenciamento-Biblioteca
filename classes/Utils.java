@@ -1,6 +1,10 @@
 package GerenciamentoBiblioteca.classes;
 
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public class Utils {
+    private Scanner input = new Scanner(System.in);
     public void menu(){
         System.out.println("\n========== BIBLIOTECA ==========");
         System.out.println("1 - Cadastrar Livro");
@@ -12,6 +16,22 @@ public class Utils {
         System.out.println("7 - Realizar Devolução");
         System.out.println("8 - Listar Empréstimos");
         System.out.println("0 - Sair");
+    }
+
+    public int tratamentoErroInt(String print, int escolha){
+        while (true) {
+            try {
+                System.out.print(print);
+                escolha = input.nextInt();
+                input.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.println("Tipo de dado informado incorreto! informe um numero!");
+                input.nextLine();
+                continue;
+            }
+            break;
+        }
+        return escolha;
     }
 
 }

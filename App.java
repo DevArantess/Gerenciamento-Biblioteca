@@ -12,10 +12,8 @@ public class App {
 
         while (true) {
             util.menu();
-
-            System.out.print("Escolha uma opção: ");
-            int escolha = input.nextInt();
-            input.nextLine();
+            int escolha = 0;
+            escolha = util.tratamentoErroInt("Escolha uma opção(0-9): ", escolha);
 
             switch (escolha) {
                 case 1:
@@ -27,8 +25,8 @@ public class App {
                     System.out.print("Autor do livro: ");
                     String autor = input.nextLine();
 
-                    System.out.print("Ano de publicação do livro: ");
-                    int anopub = input.nextInt();
+                    int anopub = 0;
+                    anopub = util.tratamentoErroInt("Ano de publicação do livro: ", anopub);
         
 
                     biblioteca.cadastrarLivro(titulo, autor, anopub);
@@ -41,9 +39,8 @@ public class App {
                     System.out.print("Nome: ");
                     String nome = input.nextLine();
 
-                    System.out.print("Idade: ");
-                    int idade = input.nextInt();
-                    input.nextLine();
+                    int idade = 0;
+                    idade = util.tratamentoErroInt("Idade: ", idade);
 
                     System.out.print("Matricula: ");
                     String matricula = input.nextLine();
@@ -77,21 +74,23 @@ public class App {
                     System.out.println("\n========= LIVROS ==========\n");
                     System.out.println("Qual o livro que vai ser emprestado\n");
                     biblioteca.listarLivros();
-                    System.out.print("Escolha um livro pelo codigo: ");
-                    int codigoLivro = input.nextInt();
+                    int codigoLivro = 0;
+                    codigoLivro = util.tratamentoErroInt("\nEscolha um Livro pelo codigo: ", codigoLivro);
+
                     System.out.println("========== ALUNOS ==========");
                     System.out.println("Qual aluno vai pegar emprestado?");
                     biblioteca.listarAlunos();
-                    System.out.print("Escolha pelo codigo: ");
-                    int codigoAluno = input.nextInt();
+                    int codigoAluno = 0;
+                    codigoAluno = util.tratamentoErroInt("Escolha o Aluno pelo codigo: ", codigoAluno);
+
                     biblioteca.realizarEmprestimo(codigoLivro, codigoAluno);
                     break;
 
                 case 7:
                     System.out.println("\nQual livro deseja devolver?\n");
                     biblioteca.listarEmprestimos();
-                    System.out.print("Digite o codigo do emprestimo: ");
-                    int codigo = input.nextInt();
+                    int codigo = 0;
+                    codigo = util.tratamentoErroInt("Digite o codigo do emprestimo: ", codigo);
                     biblioteca.realizarDevolucao(codigo);
                     break;
 

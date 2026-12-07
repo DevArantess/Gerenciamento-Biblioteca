@@ -19,7 +19,7 @@ public class Biblioteca {
         emprestimos = new ArrayList<>();
     }
 
-    
+
     // Metodos especificos
     public int gerarCodigoLivro(){
         return proximoCodigoLivro++;
@@ -45,19 +45,29 @@ public class Biblioteca {
         for (Livro livro : livros) {
             if (livro.getTitulo().toLowerCase().contains(titulo)) {
                 livro.exibirDados();
+            }else{
+                System.out.println("\nNenhum livro encontrado!\n");
             }
         }
     }
 
     public void listarLivros(){
-        for (Livro livro : livros) {
-            livro.exibirDados();
+        if (livros.size() > 0){
+            for (Livro livro : livros) {
+                livro.exibirDados();
+            }
+        }else{
+            System.out.println("Nenhum livro cadastrado!");
         }
     }
 
     public void listarAlunos(){
-        for (Aluno aluno : getAlunos()) {
-            aluno.exibirDados();
+        if (alunos.size()> 0) {
+            for (Aluno aluno : getAlunos()) {
+                aluno.exibirDados();
+            } 
+        }else{
+            System.out.println("Nenhum aluno cadastrado!");
         }
     }
 
